@@ -8,8 +8,8 @@ from datetime import timedelta
 from unittest.mock import AsyncMock, patch
 
 import aiohttp
+import probatio
 import pytest
-import voluptuous as vol
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.const import CONF_SCAN_INTERVAL
 from homeassistant.core import HomeAssistant
@@ -70,7 +70,7 @@ async def test_validate_authentication_clears_previous_cookie(hass: HomeAssistan
     class _FakeResponse:
         status = 200
 
-        async def __aenter__(self) -> "_FakeResponse":
+        async def __aenter__(self) -> _FakeResponse:
             return self
 
         async def __aexit__(self, *exc_info: object) -> None:
@@ -289,7 +289,7 @@ async def test_options_flow_rejects_out_of_range_intervals(
     await hass.async_block_till_done()
 
     result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
-    with pytest.raises(vol.Invalid):
+    with pytest.raises(probatio.Invalid):
         await hass.config_entries.options.async_configure(result["flow_id"], user_input)
 
 

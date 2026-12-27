@@ -1,6 +1,6 @@
 # Pulls in Home Assistant and its pytest plugins for testing custom components.
-# Pinned to the minimum supported Home Assistant (hacs.json): 0.13.305 ships homeassistant==2026.1.0.
-pytest-homeassistant-custom-component==0.13.305
+# Pinned to the minimum supported Home Assistant (hacs.json): 0.13.371 ships homeassistant==2026.10.0.
+pytest-homeassistant-custom-component==0.13.371
 # Runtime dependency of the integration (declared in manifest.json).
 pyintradel==0.1.0
 # Lint and type checking.
