@@ -8,7 +8,7 @@ from collections.abc import Mapping
 from typing import Any
 
 import aiohttp
-import voluptuous as vol
+import probatio
 from homeassistant.config_entries import (
     SOURCE_REAUTH,
     ConfigEntry,
@@ -45,8 +45,12 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 
 # A live session token: masked like a password.
-DATA_SCHEMA_COOKIE = vol.Schema(
-    {vol.Required(CONF_COOKIE): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))}
+DATA_SCHEMA_COOKIE = probatio.Schema(
+    {
+        probatio.Required(CONF_COOKIE): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD)
+        )
+    }
 )
 
 INTRADEL_URL = "https://www.intradel.be/particulier/"
@@ -72,7 +76,7 @@ async def validate_authentication(hass: HomeAssistant, cookie: str) -> None:
         raise CannotConnect from err
 
 
-def _minutes(minimum: int, maximum: int) -> vol.All:
+def _minutes(minimum: int, maximum: int) -> probatio.All[int]:
     """A whole number of minutes within bounds (the selector yields a float)."""
     selector = NumberSelector(
         NumberSelectorConfig(
@@ -83,7 +87,7 @@ def _minutes(minimum: int, maximum: int) -> vol.All:
             unit_of_measurement="min",
         )
     )
-    return vol.All(selector, vol.Coerce(int))
+    return probatio.All(selector, probatio.Coerce(int))
 
 
 class IntradelConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -157,13 +161,13 @@ class IntradelOptionsFlowHandler(OptionsFlowWithReload):
             return self.async_create_entry(data=user_input)
 
         options = self.config_entry.options
-        data_schema = vol.Schema(
+        data_schema = probatio.Schema(
             {
-                vol.Optional(
+                probatio.Optional(
                     CONF_SCAN_INTERVAL,
                     default=options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),
                 ): _minutes(MIN_SCAN_INTERVAL, MAX_SCAN_INTERVAL),
-                vol.Optional(
+                probatio.Optional(
                     CONF_KEEPALIVE_INTERVAL,
                     default=options.get(CONF_KEEPALIVE_INTERVAL, DEFAULT_KEEPALIVE_INTERVAL),
                 ): _minutes(0, MAX_KEEPALIVE_INTERVAL),

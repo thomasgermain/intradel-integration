@@ -119,7 +119,7 @@ class IntradelSensor(CoordinatorEntity[IntradelCoordinator], SensorEntity):
             return None
         try:
             return float(total)
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             return None
 
     @property

@@ -25,7 +25,7 @@ jobs:
         include:
           # Minimum supported Home Assistant (hacs.json), pinned in requirements_test.txt.
           - ha: minimum
-            python-version: "3.13"
+            python-version: "3.14"
           # Latest Home Assistant release, so deprecations and removals show up before users hit them.
           - ha: latest
             python-version: "3.14"
